@@ -39,6 +39,7 @@ Put product words in the query ("running shoes", "silk midi dress") and move the
 - Include the `commission_disclosure` sentence once per answer.
 - Say when prices were checked ("checked 3 Dec"), and that prices and stock change at the store.
 - When `tracked` is false, say Markhe doesn't list that store and offer `similar_stores` if any; when `on_sale` is false, say no markdowns were found at the last check.
+- Empty `sizes_in_stock` means the store's page lists no sizes: say "check sizes at the store".
 - Quote only what the data says. If a size, colour or store isn't in the result, say so and search again.
 
 ## 3. Know the data
