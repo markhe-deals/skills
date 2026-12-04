@@ -7,6 +7,7 @@
   <a href="https://registry.modelcontextprotocol.io/v0/servers?search=au.com.markhe"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-au.com.markhe%2Fdeals-1F1B16?style=flat-square"></a>
   <a href="skills/markhe-deals/SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-markhe--deals-1F1B16?style=flat-square"></a>
   <img alt="No API key" src="https://img.shields.io/badge/API%20key-not%20needed-2E7D4F?style=flat-square">
+  <a href="https://github.com/markhe-deals/skills/actions/workflows/check.yml"><img alt="check" src="https://img.shields.io/github/actions/workflow/status/markhe-deals/skills/check.yml?label=docs%20%E2%86%94%20live%20server&style=flat-square"></a>
   <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-555?style=flat-square"></a>
 </p>
 
@@ -75,6 +76,7 @@ skills/markhe-deals/        the Agent Skill (SKILL.md, references/, scripts/mark
 .codex-plugin/, .agents/    Codex plugin + marketplace
 server.json                 MCP Registry entry (au.com.markhe/deals)
 docs/                       MCP reference, architecture
+scripts/                    check.mjs (CI), verify-install.sh
 ```
 
 ## Terms and privacy
