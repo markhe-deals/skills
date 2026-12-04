@@ -1,0 +1,99 @@
+# MCP server
+
+Markhe Deals runs a remote [MCP](https://modelcontextprotocol.io) server. It is read-only, needs no sign-in or API key, and speaks Streamable HTTP.
+
+| | |
+|---|---|
+| URL | `https://markhe.com.au/mcp` |
+| Transport | Streamable HTTP (stateless; JSON-RPC over POST, replies as SSE) |
+| Auth | None |
+| Tools | `search_deals`, `check_store_sale` (both `readOnlyHint: true`, with `outputSchema` and `structuredContent`) |
+| Registry | [`au.com.markhe/deals`](https://registry.modelcontextprotocol.io/v0/servers?search=au.com.markhe) |
+
+## Connect
+
+**Claude (claude.ai, desktop, mobile)**: Settings → Connectors → Add custom connector → URL `https://markhe.com.au/mcp/claude`.
+
+**Claude Code**
+
+```bash
+claude mcp add --transport http markhe-deals https://markhe.com.au/mcp/claude
+```
+
+**ChatGPT**: Settings → Apps → Advanced settings → Developer mode → Create app → URL `https://markhe.com.au/mcp/chatgpt`, authentication "None".
+
+**Codex**
+
+```bash
+codex mcp add markhe-deals --url https://markhe.com.au/mcp
+```
+
+**Cursor** (`~/.cursor/mcp.json`), **VS Code** (`.vscode/mcp.json`, key `servers`), and other clients:
+
+```json
+{
+  "mcpServers": {
+    "markhe-deals": { "url": "https://markhe.com.au/mcp" }
+  }
+}
+```
+
+The path after `/mcp` (`/claude`, `/chatgpt`, `/skill`…) only labels where store clicks came from. Every path serves the same tools.
+
+## Tools
+
+### `search_deals`
+
+Search items on sale now. Returns up to 10.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `query` | string, 1–100 | yes | Product keywords, e.g. `"nike running shoes"` |
+| `category` | `clothing` \| `shoes` \| `beauty` \| `accessories` | | Leave out to search all |
+| `gender` | `women` \| `men` \| `kids` | | Leave out to search all |
+| `max_price` | number > 0 | | Highest sale price, AUD |
+| `min_discount` | integer 1–95 | | Smallest % off |
+| `store` | string ≤ 80 | | Store name, e.g. `"THE ICONIC"` |
+
+Returns `deals[]` (title, brand, store, price_aud, was_aud, percent_off, sizes_in_stock, checked_at, buy_url, markhe_url), `store_matched` and `commission_disclosure`.
+
+### `check_store_sale`
+
+Is a store on sale right now?
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `store` | string, 1–80 | yes | Store name or website, e.g. `"Alo Yoga"`, `"theiconic.com.au"` |
+
+Returns `tracked`, `on_sale`, `deal_count`, `max_percent_off`, `checked_at`, `store_url`, `store_count`, `top_deals[]` (5), `similar_stores[]` and `commission_disclosure`.
+
+Every field is described in [the data model](../skills/markhe-deals/references/data-model.md).
+
+## Try it with curl
+
+```bash
+curl -s https://markhe.com.au/mcp \
+  -H 'content-type: application/json' \
+  -H 'accept: application/json, text/event-stream' \
+  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"check_store_sale","arguments":{"store":"Alo Yoga"}}}'
+```
+
+```text
+event: message
+data: {"result":{"content":[{"type":"text","text":"Markhe lists 40 Alo Yoga sale item(s), up to 41% off …"}],
+       "structuredContent":{"store":"Alo Yoga","tracked":true,"on_sale":true,"deal_count":40,"max_percent_off":41, …}},"jsonrpc":"2.0","id":1}
+```
+
+`tools/list` works the same way. No `initialize` call is needed.
+
+## Scenarios
+
+| Situation | Call |
+|---|---|
+| A shopper names a store or brand | `check_store_sale { "store": "Myer" }` |
+| A product with a budget | `search_deals { "query": "white sneakers", "max_price": 80 }` |
+| Deep discounts only | `search_deals { "query": "swimwear", "min_discount": 50, "gender": "women" }` |
+| One store, one product type | `search_deals { "query": "puffer jacket", "store": "THE ICONIC" }` |
+| Kids | `search_deals { "query": "school shoes", "gender": "kids", "category": "shoes" }` |
+
+The [skill](../skills/markhe-deals/SKILL.md) holds the full answering and citing rules.

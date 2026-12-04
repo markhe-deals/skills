@@ -1,64 +1,84 @@
-# Markhe Deals — MCP connector
+<p align="center">
+  <a href="https://markhe.com.au"><img src="assets/banner.svg" alt="Markhe Deals: what's on sale in Australia, for your AI agent" width="100%"></a>
+</p>
 
-Ask your AI assistant what's on sale at Australian fashion, shoe and beauty stores, and get real prices back: sale price, original price, % off, sizes in stock and when the price was last checked. Prices are in AUD.
+<p align="center">
+  <a href="https://markhe.com.au"><img alt="Items on sale now" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fmarkhe.com.au%2Fdata%2Fguides%2Fboxing-day-2026.json&query=%24.data.stats.totalDeals&label=items%20on%20sale%20now&color=FFC23D&labelColor=1F1B16&style=flat-square"></a>
+  <a href="https://registry.modelcontextprotocol.io/v0/servers?search=au.com.markhe"><img alt="MCP Registry" src="https://img.shields.io/badge/MCP%20Registry-au.com.markhe%2Fdeals-1F1B16?style=flat-square"></a>
+  <a href="skills/markhe-deals/SKILL.md"><img alt="Agent Skill" src="https://img.shields.io/badge/Agent%20Skill-markhe--deals-1F1B16?style=flat-square"></a>
+  <img alt="No API key" src="https://img.shields.io/badge/API%20key-not%20needed-2E7D4F?style=flat-square">
+  <a href="LICENSE"><img alt="MIT" src="https://img.shields.io/badge/license-MIT-555?style=flat-square"></a>
+</p>
 
-Markhe Deals is a free, read-only [MCP](https://modelcontextprotocol.io) server run by [Markhe](https://markhe.com.au), which checks sale prices across 300+ Australian stores every day. No sign-in, no API key.
+<p align="center">
+  <a href="https://markhe.com.au">markhe.com.au</a> ·
+  <a href="docs/mcp.md">MCP docs</a> ·
+  <a href="skills/markhe-deals/SKILL.md">Skill</a> ·
+  <a href="docs/architecture.md">How it works</a> ·
+  <a href="https://markhe.com.au/connector">Connect in Claude &amp; ChatGPT</a>
+</p>
 
-**Server URL:** `https://markhe.com.au/mcp`
+[Markhe Deals](https://markhe.com.au) reads sale prices from 300+ Australian fashion, shoe, beauty and skincare stores every day and lists only items that are marked down and in stock, in AUD. This repo gives AI agents that data: a **skill** that knows how to read and cite it, and the **MCP server** that serves it.
 
-## Tools
-
-| Tool | What it does |
-|---|---|
-| `search_deals` | Search items on sale now. Optional filters: category (clothing, shoes, beauty, accessories), gender (women, men, kids), max price (AUD), minimum % off, store. Returns up to 10 items. |
-| `check_store_sale` | Is a store on sale right now? Returns how many items, the biggest % off, the top 5 items, when prices were last checked, and the store's Markhe page. Tells you plainly when Markhe doesn't track a store. |
-
-Both tools only read public price data. They never change anything.
-
-## Try asking
-
-- "Is Alo Yoga having a sale in Australia right now?"
-- "Find Nike running shoes under $100."
-- "Linen dresses at least 40% off, women's."
-- "What's on sale at THE ICONIC?"
-- "Kids' sneakers under $50."
+<p align="center"><img src="assets/answer.svg" alt="An agent answers 'Is Alo Yoga on sale in Australia right now?' with real items, prices, sizes and the check date" width="760"></p>
 
 ## Install
 
-**Claude (claude.ai, desktop, mobile):** Settings → Connectors → Add custom connector → URL `https://markhe.com.au/mcp/claude`.
+| Where | Command |
+|---|---|
+| **Claude Code** | `/plugin marketplace add markhe-deals/skills` then `/plugin install markhe-deals@markhe-deals` |
+| **Codex** | `codex plugin marketplace add markhe-deals/skills` then `/plugins` → Markhe Deals |
+| **Any agent with skills** (Cursor, Gemini CLI, OpenCode, Copilot…) | `npx skills add markhe-deals/skills` |
+| **MCP only** (Claude.ai, ChatGPT, Cursor, VS Code…) | Server URL `https://markhe.com.au/mcp`, see [docs/mcp.md](docs/mcp.md) |
 
-**Claude Code:**
+The Claude Code and Codex plugins install both the skill and the MCP server. With `npx skills add`, the skill fetches data with its bundled script (Node 18+), so it works with no MCP setup.
 
-```bash
-claude mcp add --transport http markhe-deals https://markhe.com.au/mcp/claude
+## What your agent can do
+
+| Ask | What comes back |
+|---|---|
+| "Is Alo Yoga on sale in Australia right now?" | Yes/no, number of sale items, biggest % off, top 5 items, check time, the store's Markhe page |
+| "Women's running shoes under $100" | Up to 10 items: AUD sale and original price, % off, sizes in stock, check time, store link |
+| "Linen dresses at least 40% off" | Same, filtered by discount, category, gender, price or store |
+| "Which stores have Boxing Day sales?" | The live [Boxing Day tracker](https://markhe.com.au/guides/boxing-day-2026): every store on sale, items, biggest % off, new markdowns |
+
+## Skill and MCP
+
+| | [Skill](skills/markhe-deals/SKILL.md) | [MCP server](docs/mcp.md) |
+|---|---|---|
+| Job | Which tool to call for which question, what each field means, how to answer and cite | Fetch live data |
+| Contents | `SKILL.md`, [data model](skills/markhe-deals/references/data-model.md), [pages and citing](skills/markhe-deals/references/sources.md), a small zero-dependency client script | `search_deals`, `check_store_sale` at `markhe.com.au/mcp` |
+| Loads | Only when a question is about Australian sales | Tools listed by the client |
+
+The script calls the same MCP server, so both routes return identical JSON and there is one implementation of search.
+
+## The data
+
+- **Where it comes from:** each store's own website, read at least once a day. Every item carries `checked_at`.
+- **What counts as a deal:** current price below the store's own earlier price, 5–95% off, in stock, in AUD.
+- **Not listed:** marketplaces (Amazon, eBay, SHEIN, Temu, Kmart, BIG W), cashback, promo codes.
+- **Links:** `buy_url` goes to the store through `markhe.com.au/go/…`; `markhe_url` is the item's Markhe page. Markhe may earn a small affiliate commission when you shop through these links, at no extra cost to you.
+
+Full field list: [data model](skills/markhe-deals/references/data-model.md). Method: [markhe.com.au/method](https://markhe.com.au/method).
+
+<p align="center">
+  <a href="https://markhe.com.au/guides/boxing-day-2026"><img src="assets/tracker.jpg" alt="Markhe's live Boxing Day 2026 tracker: which Australian stores are on sale right now" width="49%"></a>
+  <a href="https://markhe.com.au/stores/alo-yoga"><img src="assets/store.jpg" alt="A Markhe store page: Alo Yoga on sale, 40 markdowns, up to 41% off" width="49%"></a>
+</p>
+
+## Repo layout
+
+```
+skills/markhe-deals/        the Agent Skill (SKILL.md, references/, scripts/markhe.mjs)
+.mcp.json                   MCP server config shared by both plugins
+.claude-plugin/             Claude Code plugin + marketplace
+.codex-plugin/, .agents/    Codex plugin + marketplace
+server.json                 MCP Registry entry (au.com.markhe/deals)
+docs/                       MCP reference, architecture
 ```
 
-**ChatGPT:** Settings → Apps → Advanced → Developer mode → Create app → URL `https://markhe.com.au/mcp/chatgpt`, authentication "None".
+## Terms and privacy
 
-**Cursor / VS Code / other MCP clients** (Streamable HTTP):
+The site and the connector are free for personal use; please don't copy or resell the data in bulk. See [Terms](https://markhe.com.au/terms) and [Privacy](https://markhe.com.au/privacy). No account, no API key; searches aren't stored.
 
-```json
-{
-  "mcpServers": {
-    "markhe-deals": { "url": "https://markhe.com.au/mcp" }
-  }
-}
-```
-
-## Links in answers
-
-Each item comes with two links: one to the store (through `markhe.com.au/go/…`) and one to the item's page on Markhe. Markhe may earn a small affiliate commission when you shop through these links, at no extra cost to you.
-
-## Privacy
-
-No account or personal information needed, and we don't store your searches. Details: https://markhe.com.au/privacy and https://markhe.com.au/terms
-
-## Support
-
-hello@markhe.com.au
-
-## Links
-
-- Docs: https://markhe.com.au/connector
-- MCP Registry: `au.com.markhe/deals`
-- Terms: https://markhe.com.au/terms
+Questions or a store we should add: [open an issue](https://github.com/markhe-deals/skills/issues) or email hello@markhe.com.au.

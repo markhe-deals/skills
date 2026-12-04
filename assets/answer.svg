@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="470" viewBox="0 0 880 470" role="img" aria-label="Example: an agent answers whether Alo Yoga is on sale, using Markhe data">
+  <rect width="880" height="470" rx="20" fill="#FBF7EF" stroke="#E8DECB"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <rect x="388" y="28" width="464" height="48" rx="24" fill="#1F1B16"/>
+    <text x="620" y="58" fill="#FFF8EA" font-size="18" text-anchor="middle">Is Alo Yoga on sale in Australia right now?</text>
+    <g transform="translate(28 100)">
+      <rect width="34" height="34" rx="8" fill="#FFC23D"/>
+      <g transform="translate(4.8 4.8) scale(0.25)"><path d="M15 62.5L20 27C21 17 33.5 14 39.5 22.5L45 40.5Q47.3 44.5 49.6 40.5L55 22.5C61 14 73 17 74 27L80.5 74" transform="translate(2.3 6)" fill="none" stroke="#1F1B16" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/></g>
+      <text x="48" y="23" fill="#7A6E5D" font-size="15">check_store_sale · Markhe Deals</text>
+    </g>
+    <text x="28" y="168" fill="#1F1B16" font-size="20" font-weight="700">Yes. Markhe lists 40 Alo Yoga items on sale, up to 41% off.</text>
+    <text x="28" y="196" fill="#5C5245" font-size="16">Prices checked 4 Dec 2026 on aloyoga.com.</text>
+    <g font-size="17">
+      <rect x="28" y="218" width="824" height="1" fill="#E8DECB"/>
+      <text x="28" y="252" fill="#1F1B16">Airlift Energy Short 5" – Red Hot Summer</text>
+      <text x="610" y="252" fill="#B3261E" font-weight="700">$70</text><text x="652" y="252" fill="#8C8273" text-decoration="line-through">$118</text>
+      <text x="852" y="252" fill="#1F1B16" text-anchor="end" font-weight="600">−41% · S</text>
+      <rect x="28" y="270" width="824" height="1" fill="#E8DECB"/>
+      <text x="28" y="304" fill="#1F1B16">Mesh Sheer Illusion Bodysuit – Soft Terracotta</text>
+      <text x="610" y="304" fill="#B3261E" font-weight="700">$88</text><text x="652" y="304" fill="#8C8273" text-decoration="line-through">$148</text>
+      <text x="852" y="304" fill="#1F1B16" text-anchor="end" font-weight="600">−41% · S, M</text>
+      <rect x="28" y="322" width="824" height="1" fill="#E8DECB"/>
+      <text x="28" y="356" fill="#1F1B16">Airmesh Venus Bralette – Pink Summer Crush</text>
+      <text x="610" y="356" fill="#B3261E" font-weight="700">$38</text><text x="652" y="356" fill="#8C8273" text-decoration="line-through">$64</text>
+      <text x="852" y="356" fill="#1F1B16" text-anchor="end" font-weight="600">−41% · XS, S</text>
+      <rect x="28" y="374" width="824" height="1" fill="#E8DECB"/>
+    </g>
+    <text x="28" y="410" fill="#8A5A00" font-size="16" font-weight="600">All 40: markhe.com.au/stores/alo-yoga</text>
+    <text x="28" y="442" fill="#7A6E5D" font-size="14">Markhe may earn a small affiliate commission when you shop through these links, at no extra cost to you.</text>
+  </g>
+</svg>

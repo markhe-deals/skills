@@ -3,10 +3,25 @@
   "name": "au.com.markhe/deals",
   "title": "Markhe Deals",
   "description": "Live sale prices from 300+ Australian fashion, shoe and beauty stores. Read-only, no login.",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "websiteUrl": "https://markhe.com.au",
   "icons": [
-    { "src": "https://markhe.com.au/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+    {
+      "src": "https://markhe.com.au/icon-512.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "512x512"
+      ]
+    }
   ],
-  "remotes": [{ "type": "streamable-http", "url": "https://markhe.com.au/mcp" }]
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://markhe.com.au/mcp"
+    }
+  ],
+  "repository": {
+    "url": "https://github.com/markhe-deals/skills",
+    "source": "github"
+  }
 }

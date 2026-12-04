@@ -1,0 +1,12 @@
+{
+  "name": "markhe-deals",
+  "interface": { "displayName": "Markhe Deals" },
+  "plugins": [
+    {
+      "name": "markhe-deals",
+      "source": { "source": "local", "path": "./" },
+      "policy": { "installation": "AVAILABLE", "authentication": "ON_INSTALL" },
+      "category": "Shopping"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "markhe-deals",
+  "version": "1.0.0",
+  "description": "Live sale prices from 300+ Australian fashion, shoe and beauty stores, with sizes, check times and store links.",
+  "author": { "name": "Markhe", "email": "hello@markhe.com.au", "url": "https://markhe.com.au" },
+  "homepage": "https://markhe.com.au/connector",
+  "repository": "https://github.com/markhe-deals/skills",
+  "license": "MIT",
+  "keywords": ["australia", "sales", "deals", "fashion", "shopping"],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "Markhe Deals",
+    "shortDescription": "What's on sale at Australian fashion, shoe and beauty stores",
+    "longDescription": "Search live markdowns at 300+ Australian stores by product, price, % off, gender and store, or check whether a store has a sale right now. Every item comes with AUD sale and original price, sizes in stock, the time it was checked and links to the store and to Markhe.",
+    "developerName": "Markhe",
+    "category": "Shopping",
+    "capabilities": ["Read"],
+    "websiteURL": "https://markhe.com.au",
+    "privacyPolicyURL": "https://markhe.com.au/privacy",
+    "termsOfServiceURL": "https://markhe.com.au/terms",
+    "defaultPrompt": ["Is Alo Yoga on sale in Australia right now?"],
+    "brandColor": "#FFC23D",
+    "composerIcon": "./assets/icon.svg",
+    "logo": "./assets/icon-512.png",
+    "screenshots": []
+  }
+}
