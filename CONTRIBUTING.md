@@ -5,8 +5,9 @@
 - **Check before a PR:**
 
   ```bash
-  node skills/markhe-deals/scripts/markhe.mjs store "Alo Yoga"
+  node scripts/check.mjs          # manifests, live server vs docs, client smoke (also runs in CI daily)
   claude plugin validate .
+  bash scripts/verify-install.sh  # fresh installs from GitHub: Claude Code, Codex, npx skills
   ```
 
 The MCP server itself lives in Markhe's private codebase; tool changes are published through `server.json` to the MCP Registry.
