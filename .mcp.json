@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "markhe-deals": {
+      "type": "http",
+      "url": "https://markhe.com.au/mcp/skill"
+    }
+  }
+}

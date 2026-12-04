@@ -1,0 +1,14 @@
+{
+  "name": "markhe-deals",
+  "owner": { "name": "Markhe", "email": "hello@markhe.com.au" },
+  "metadata": { "description": "Markhe Deals for AI agents: live Australian sale data." },
+  "plugins": [
+    {
+      "name": "markhe-deals",
+      "source": "./",
+      "description": "Live sale prices from 300+ Australian fashion, shoe and beauty stores.",
+      "version": "1.0.0",
+      "category": "shopping"
+    }
+  ]
+}

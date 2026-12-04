@@ -1,0 +1,10 @@
+{
+  "name": "markhe-deals",
+  "version": "1.0.0",
+  "description": "Live sale prices from 300+ Australian fashion, shoe and beauty stores: a skill that knows the data and how to cite it, plus the Markhe Deals MCP server.",
+  "author": { "name": "Markhe", "email": "hello@markhe.com.au", "url": "https://markhe.com.au" },
+  "homepage": "https://markhe.com.au/connector",
+  "repository": "https://github.com/markhe-deals/skills",
+  "license": "MIT",
+  "keywords": ["australia", "sales", "deals", "fashion", "shopping", "mcp", "aud"]
+}

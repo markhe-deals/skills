@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="360" viewBox="0 0 1280 360" role="img" aria-label="Markhe Deals: live Australian sale prices for AI agents">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2A241D"/><stop offset="1" stop-color="#16130F"/>
+    </linearGradient>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" fill="#FFC23D" opacity=".09"/>
+    </pattern>
+  </defs>
+  <rect width="1280" height="360" rx="24" fill="url(#g)"/>
+  <rect width="1280" height="360" rx="24" fill="url(#dots)"/>
+  <g transform="translate(88 104) scale(2.4)">
+    <rect width="64" height="64" rx="14.72" fill="#FFC23D"/>
+    <g transform="translate(8.96 8.96) scale(0.46)">
+      <path d="M15 62.5L20 27C21 17 33.5 14 39.5 22.5L45 40.5Q47.3 44.5 49.6 40.5L55 22.5C61 14 73 17 74 27L80.5 74" transform="translate(2.3 6)" fill="none" stroke="#1F1B16" stroke-width="17" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+  </g>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="300" y="150" fill="#FFF8EA" font-size="64" font-weight="800" letter-spacing="-1.5">Markhe Deals</text>
+    <text x="302" y="200" fill="#E9DCC4" font-size="28" font-weight="500">What's on sale in Australia, for your AI agent</text>
+    <g font-size="20" font-weight="600">
+      <rect x="300" y="236" width="164" height="40" rx="20" fill="#FFC23D"/>
+      <text x="382" y="262" fill="#1F1B16" text-anchor="middle">300+ stores</text>
+      <rect x="476" y="236" width="196" height="40" rx="20" fill="none" stroke="#FFC23D" stroke-opacity=".55"/>
+      <text x="574" y="262" fill="#FFE3A3" text-anchor="middle">Prices in AUD</text>
+      <rect x="684" y="236" width="196" height="40" rx="20" fill="none" stroke="#FFC23D" stroke-opacity=".55"/>
+      <text x="782" y="262" fill="#FFE3A3" text-anchor="middle">Checked daily</text>
+      <rect x="892" y="236" width="196" height="40" rx="20" fill="none" stroke="#FFC23D" stroke-opacity=".55"/>
+      <text x="990" y="262" fill="#FFE3A3" text-anchor="middle">Skill + MCP</text>
+    </g>
+  </g>
+</svg>
