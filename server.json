@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "au.com.markhe/deals",
+  "title": "Markhe Deals",
+  "description": "Live sale prices from 300+ Australian fashion, shoe and beauty stores. Read-only, no login.",
+  "version": "1.0.0",
+  "websiteUrl": "https://markhe.com.au",
+  "icons": [
+    { "src": "https://markhe.com.au/icon-512.png", "mimeType": "image/png", "sizes": ["512x512"] }
+  ],
+  "remotes": [{ "type": "streamable-http", "url": "https://markhe.com.au/mcp" }]
+}
