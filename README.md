@@ -27,7 +27,7 @@
 | Where | Command |
 |---|---|
 | **Claude Code** | `/plugin marketplace add markhe-deals/skills` then `/plugin install markhe-deals@markhe-deals` |
-| **Codex** | `codex plugin marketplace add markhe-deals/skills` then `/plugins` → Markhe Deals |
+| **Codex** | `codex plugin marketplace add markhe-deals/skills` then `codex plugin add markhe-deals@markhe-deals` |
 | **Any agent with skills** (Cursor, Gemini CLI, OpenCode, Copilot…) | `npx skills add markhe-deals/skills` |
 | **MCP only** (Claude.ai, ChatGPT, Cursor, VS Code…) | Server URL `https://markhe.com.au/mcp`, see [docs/mcp.md](docs/mcp.md) |
 
