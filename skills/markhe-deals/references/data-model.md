@@ -13,7 +13,7 @@ Both routes (MCP tools and `scripts/markhe.mjs`) return the same JSON.
 | `deals[].price_aud` | number | Current sale price, AUD |
 | `deals[].was_aud` | number | The store's own earlier price, AUD |
 | `deals[].percent_off` | number | `1 - price/was`, rounded |
-| `deals[].sizes_in_stock` | string[] | Sizes the store showed as available at `checked_at` |
+| `deals[].sizes_in_stock` | string[] | Sizes the store showed as available at `checked_at`; empty when the store's page lists no sizes |
 | `deals[].checked_at` | ISO time | When Markhe last read this item from the store |
 | `deals[].buy_url` | URL | Link to the store's product page through `markhe.com.au/go/…` |
 | `deals[].markhe_url` | URL | The item's page on Markhe (price history, all sizes) |
