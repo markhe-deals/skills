@@ -38,8 +38,9 @@ The Claude Code and Codex plugins install both the skill and the MCP server. Wit
 
 | Ask | What comes back |
 |---|---|
+| "Is this a good price?" with a product link | The price now, the prices Markhe has recorded with dates, one sentence, or a plain "no record" |
 | "Is Alo Yoga on sale in Australia right now?" | Yes/no, number of sale items, biggest % off, top 5 items, check time, the store's Markhe page |
-| "Women's running shoes under $100" | Up to 10 items: AUD sale and original price, % off, sizes in stock, check time, store link |
+| "Women's running shoes under $100" | Up to 10 items: AUD sale and original price, % off, sizes in stock, check time, link |
 | "Linen dresses at least 40% off" | Same, filtered by discount, category, gender, price or store |
 | "Which stores have Boxing Day sales?" | The live [Boxing Day tracker](https://markhe.com.au/guides/boxing-day-2026): every store on sale, items, biggest % off, new markdowns |
 
@@ -48,17 +49,18 @@ The Claude Code and Codex plugins install both the skill and the MCP server. Wit
 | | [Skill](skills/markhe-deals/SKILL.md) | [MCP server](docs/mcp.md) |
 |---|---|---|
 | Job | Which tool to call for which question, what each field means, how to answer and cite | Fetch live data |
-| Contents | `SKILL.md`, [data model](skills/markhe-deals/references/data-model.md), [pages and citing](skills/markhe-deals/references/sources.md), a small zero-dependency client script | `search_deals`, `check_store_sale` at `markhe.com.au/mcp` |
-| Loads | Only when a question is about Australian sales | Tools listed by the client |
+| Contents | `SKILL.md`, [data model](skills/markhe-deals/references/data-model.md), [pages and citing](skills/markhe-deals/references/sources.md), a small zero-dependency client script | `check_price`, `search_deals`, `check_store_sale` at `markhe.com.au/mcp` |
+| Loads | Only when a question is about Australian prices | Tools listed by the client |
 
-The script calls the same MCP server, so both routes return identical JSON and there is one implementation of search.
+The script calls the same MCP server, so both routes return identical JSON and there is one implementation.
 
 ## The data
 
 - **Where it comes from:** each store's own website, read at least once a day. Every item carries `checked_at`.
+- **Recorded prices:** full-price items too, one entry per change, from late November 2026.
 - **What counts as a deal:** current price below the store's own earlier price, 5–95% off, in stock, in AUD.
 - **Not listed:** marketplaces (Amazon, eBay, SHEIN, Temu, Kmart, BIG W), cashback, promo codes.
-- **Links:** `buy_url` goes to the store through `markhe.com.au/go/…`; `markhe_url` is the item's Markhe page. Markhe may earn a small affiliate commission when you shop through these links, at no extra cost to you.
+- **Links:** every link opens a Markhe page, which links to the store. Markhe may earn a commission from store links on its pages, at no extra cost to you.
 
 Full field list: [data model](skills/markhe-deals/references/data-model.md). Method: [markhe.com.au/method](https://markhe.com.au/method).
 

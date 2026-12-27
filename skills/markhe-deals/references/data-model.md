@@ -2,6 +2,24 @@
 
 Both routes (MCP tools and `scripts/markhe.mjs`) return the same JSON.
 
+## `check_price` → result
+
+| Field | Type | Meaning |
+|---|---|---|
+| `status` | string | `recorded`, `no_record` (we read the store, not this item yet), `store_not_covered`, `not_a_product_link` |
+| `title`, `brand`, `store` | string \| null | The product |
+| `on_sale` | boolean \| null | Marked down at the last check |
+| `price_aud` | number \| null | Price at the last check; null when the sale ended and no newer price is on record |
+| `was_aud` | number \| null | The store's own earlier price |
+| `conclusion` | string \| null | One sentence from the recorded prices |
+| `recorded_since` | date \| null | First recorded price |
+| `price_changes[]` | array | `date` and `price_aud`, oldest first, one entry per change |
+| `checked_at` | ISO time \| null | When Markhe last read the price |
+| `markhe_url` | URL \| null | The product or its price check on Markhe |
+| `track_url` | URL \| null | Where the person can ask for an email when it goes on sale |
+
+Input: `url`.
+
 ## `search_deals` → result
 
 | Field | Type | Meaning |
@@ -15,9 +33,9 @@ Both routes (MCP tools and `scripts/markhe.mjs`) return the same JSON.
 | `deals[].percent_off` | number | `1 - price/was`, rounded |
 | `deals[].sizes_in_stock` | string[] | Sizes the store showed as available at `checked_at`; empty when the store's page lists no sizes |
 | `deals[].checked_at` | ISO time | When Markhe last read this item from the store |
-| `deals[].buy_url` | URL | Link to the store's product page through `markhe.com.au/go/…` |
-| `deals[].markhe_url` | URL | The item's page on Markhe (price history, all sizes) |
+| `deals[].markhe_url` | URL | The item's page on Markhe (price history, all sizes, link to the store) |
 | `store_matched` | string \| null | Store the `store` filter matched, if one was given |
+| `closest_for` | string (optional) | Set when nothing matches the query: the words these items do match. Say so instead of presenting them as the item asked for |
 | `commission_disclosure` | string | One sentence to include in the answer |
 
 Inputs: `query` (required, 1–100 chars), `category` (`clothing` `shoes` `beauty` `accessories`), `gender` (`women` `men` `kids`), `max_price` (AUD), `min_discount` (1–95), `store`.
@@ -52,7 +70,6 @@ Input: `store` (name or website, e.g. `Alo Yoga`, `theiconic.com.au`).
   "percent_off": 60,
   "sizes_in_stock": ["6", "6.5", "7", "7.5", "11"],
   "checked_at": "2026-12-01T01:46:12.856Z",
-  "buy_url": "https://markhe.com.au/go/7607392436399?subid=mcp-skill",
   "markhe_url": "https://markhe.com.au/product/7607392436399"
 }
 ```

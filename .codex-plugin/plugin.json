@@ -1,7 +1,7 @@
 {
   "name": "markhe-deals",
-  "version": "1.0.0",
-  "description": "Live sale prices from 300+ Australian fashion, shoe and beauty stores, with sizes, check times and store links.",
+  "version": "1.1.0",
+  "description": "Recorded and live prices from 300+ Australian online stores, with sizes and check times.",
   "author": { "name": "Markhe", "email": "hello@markhe.com.au", "url": "https://markhe.com.au" },
   "homepage": "https://markhe.com.au/connector",
   "repository": "https://github.com/markhe-deals/skills",
@@ -11,8 +11,8 @@
   "mcpServers": "./.mcp.json",
   "interface": {
     "displayName": "Markhe Deals",
-    "shortDescription": "What's on sale at Australian fashion, shoe and beauty stores",
-    "longDescription": "Search live markdowns at 300+ Australian stores by product, price, % off, gender and store, or check whether a store has a sale right now. Every item comes with AUD sale and original price, sizes in stock, the time it was checked and links to the store and to Markhe.",
+    "shortDescription": "Australian price check",
+    "longDescription": "Paste a product link to see the prices Markhe has recorded for it, search what is on sale at 300+ Australian stores, or ask whether a store has a sale right now. Prices are in AUD, with the time they were checked.",
     "developerName": "Markhe",
     "category": "Shopping",
     "capabilities": ["Read"],

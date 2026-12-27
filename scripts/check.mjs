@@ -24,7 +24,7 @@ const tools = JSON.parse(line ? line.slice(6) : text).result.tools
 
 const mcpDoc = read("docs/mcp.md")
 const dataDoc = read("skills/markhe-deals/references/data-model.md")
-const expected = ["check_store_sale", "search_deals"]
+const expected = ["check_price", "check_store_sale", "search_deals"]
 const names = tools.map((t) => t.name).sort()
 if (names.join() !== expected.join()) fail.push(`server tools ${names} != documented ${expected}`)
 for (const t of tools) {
@@ -42,8 +42,10 @@ const run = (...args) => JSON.parse(execFileSync("node", ["skills/markhe-deals/s
 const store = run("store", "Alo Yoga")
 if (store.tracked !== true) fail.push("client: Alo Yoga not tracked")
 const search = run("search", "dress", "--max-price", "100")
-if (!search.deals?.length || !search.deals.every((d) => d.buy_url.includes("subid=mcp-skill") && d.price_aud <= 100))
-  fail.push("client: search results missing, over budget or without subid=mcp-skill")
+if (!search.deals?.length || !search.deals.every((d) => d.markhe_url.includes("utm_source=skill") && d.price_aud <= 100))
+  fail.push("client: search results missing, over budget or without utm_source=skill")
+const item = run("check", search.deals[0].markhe_url)
+if (item.status !== "recorded" || !item.price_changes.length) fail.push("client: no recorded price for an item on sale")
 
 if (fail.length) { console.error(fail.map((f) => `FAIL ${f}`).join("\n")); process.exit(1) }
 console.log(`OK ${tools.length} tools match docs; client store=${store.deal_count} items, search=${search.deals.length} items`)

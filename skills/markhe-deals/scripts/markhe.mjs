@@ -4,13 +4,15 @@
 //
 //   node markhe.mjs search "running shoes" --gender women --max-price 120 --min-discount 30
 //   node markhe.mjs store "Alo Yoga"
+//   node markhe.mjs check "https://www.jbhifi.com.au/products/…"
 //   node markhe.mjs search "linen dress" --text      # human-readable text instead of JSON
 
 const ENDPOINT = process.env.MARKHE_MCP_URL || "https://markhe.com.au/mcp/skill"
 const USAGE = `Usage:
   markhe.mjs search <query> [--category clothing|shoes|beauty|accessories] [--gender women|men|kids]
                             [--max-price <AUD>] [--min-discount <1-95>] [--store <name>] [--text]
-  markhe.mjs store <store name or website> [--text]`
+  markhe.mjs store <store name or website> [--text]
+  markhe.mjs check <product link> [--text]`
 
 const FLAGS = {
   "--category": ["category", String],
@@ -36,6 +38,7 @@ function parse(argv) {
   const value = words.join(" ").trim()
   if (command === "search" && value) return { tool: "search_deals", args: { query: value, ...args }, text }
   if (command === "store" && value) return { tool: "check_store_sale", args: { store: value }, text }
+  if (command === "check" && value) return { tool: "check_price", args: { url: value }, text }
   return null
 }
 

@@ -7,7 +7,7 @@ Markhe Deals runs a remote [MCP](https://modelcontextprotocol.io) server. It is 
 | URL | `https://markhe.com.au/mcp` |
 | Transport | Streamable HTTP (stateless; JSON-RPC over POST, replies as SSE) |
 | Auth | None |
-| Tools | `search_deals`, `check_store_sale` (both `readOnlyHint: true`, with `outputSchema` and `structuredContent`) |
+| Tools | `check_price`, `search_deals`, `check_store_sale` (all `readOnlyHint: true`, with `outputSchema` and `structuredContent`) |
 | Registry | [`au.com.markhe/deals`](https://registry.modelcontextprotocol.io/v0/servers?search=au.com.markhe) |
 
 ## Connect
@@ -38,9 +38,19 @@ codex mcp add markhe-deals --url https://markhe.com.au/mcp
 }
 ```
 
-The path after `/mcp` (`/claude`, `/chatgpt`, `/skill`…) only labels where store clicks came from. Every path serves the same tools.
+The path after `/mcp` (`/claude`, `/chatgpt`, `/skill`…) only labels where visits came from. Every path serves the same tools.
 
 ## Tools
+
+### `check_price`
+
+Is this a good price? The prices Markhe has recorded for one product.
+
+| Argument | Type | Required | Meaning |
+|---|---|---|---|
+| `url` | string | yes | The product's page at the store, or its Markhe page |
+
+Returns `status`, the price now, `price_changes[]` with dates, a one-sentence `conclusion`, `markhe_url` and, when it isn't on sale, `track_url` for an email alert.
 
 ### `search_deals`
 
@@ -55,7 +65,7 @@ Search items on sale now. Returns up to 10.
 | `min_discount` | integer 1–95 | | Smallest % off |
 | `store` | string ≤ 80 | | Store name, e.g. `"THE ICONIC"` |
 
-Returns `deals[]` (title, brand, store, price_aud, was_aud, percent_off, sizes_in_stock, checked_at, buy_url, markhe_url), `store_matched` and `commission_disclosure`.
+Returns `deals[]` (title, brand, store, price_aud, was_aud, percent_off, sizes_in_stock, checked_at, markhe_url), `store_matched` and `commission_disclosure`.
 
 ### `check_store_sale`
 
@@ -90,6 +100,7 @@ data: {"result":{"content":[{"type":"text","text":"Markhe lists 40 Alo Yoga sale
 
 | Situation | Call |
 |---|---|
+| A shopper has a product link | `check_price { "url": "https://www.jbhifi.com.au/products/…" }` |
 | A shopper names a store or brand | `check_store_sale { "store": "Myer" }` |
 | A product with a budget | `search_deals { "query": "white sneakers", "max_price": 80 }` |
 | Deep discounts only | `search_deals { "query": "swimwear", "min_discount": 50, "gender": "women" }` |
