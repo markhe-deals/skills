@@ -20,7 +20,7 @@ Markhe Deals runs a remote [MCP](https://modelcontextprotocol.io) server. It is 
 claude mcp add --transport http markhe-deals https://markhe.com.au/mcp/claude
 ```
 
-**ChatGPT**: Settings → Apps → Advanced settings → Developer mode → Create app → URL `https://markhe.com.au/mcp/chatgpt`, authentication "None".
+**ChatGPT** (web, tested on Plus): chatgpt.com/plugins → Add → Add custom MCP server → URL `https://markhe.com.au/mcp/chatgpt`, No authentication, then Create as a plugin.
 
 **Codex**
 

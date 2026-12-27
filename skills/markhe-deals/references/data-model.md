@@ -36,6 +36,7 @@ Input: `url`.
 | `deals[].markhe_url` | URL | The item's page on Markhe (price history, all sizes, link to the store) |
 | `store_matched` | string \| null | Store the `store` filter matched, if one was given |
 | `closest_for` | string (optional) | Set when nothing matches the query: the words these items do match. Say so instead of presenting them as the item asked for |
+| `outside_limits` | boolean (optional) | True when nothing meets `max_price` or `min_discount`: up to 3 nearest items that match the query but not the limit. Say so |
 | `commission_disclosure` | string | One sentence to include in the answer |
 
 Inputs: `query` (required, 1–100 chars), `category` (`clothing` `shoes` `beauty` `accessories`), `gender` (`women` `men` `kids`), `max_price` (AUD), `min_discount` (1–95), `store`.
